@@ -2,7 +2,7 @@
 
 ## 제조사 로고
 
-포함된 SVG 로고는 Simple Icons(https://simpleicons.org/)에서 가져왔습니다. AMD, Intel, NVIDIA, ASUS, MSI, Corsair, Kingston, Samsung, Western Digital, NZXT, Cooler Master 로고는 각 권리자의 상표입니다.
+포함된 SVG 로고는 [Simple Icons](https://simpleicons.org/)에서 가져왔습니다. AMD, Intel, NVIDIA, ASUS, MSI, Corsair, Kingston, Samsung, Western Digital, NZXT, Cooler Master 로고는 각 권리자의 상표입니다.
 
 Simple Icons 프로젝트는 CC0-1.0으로 배포되지만, 개별 로고의 저작권·상표권 및 브랜드 사용 조건까지 소멸하거나 일괄 허락되는 것은 아닙니다. 이 저장소의 MIT 라이선스는 제조사 로고에 적용되지 않으며 상표 사용 허락을 부여하지 않습니다.
 
