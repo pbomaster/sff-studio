@@ -26,3 +26,8 @@ Barlow Condensed와 Noto Sans KR은 Google Fonts에서 불러오며 SIL Open Fon
 ## 사용자 업로드
 
 업로드한 이미지의 권리는 해당 권리자에게 있습니다. 사용자는 사용 권한이 있는 자료를 업로드해야 합니다.
+
+## Rate My SFF 모델
+
+- [Google SigLIP Base](https://huggingface.co/google/siglip-base-patch16-224)는 Apache 2.0 라이선스 모델입니다. 브라우저는 [Xenova의 ONNX 변환본](https://huggingface.co/Xenova/siglip-base-patch16-224)을 Hugging Face에서 불러옵니다.
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime)은 MIT 라이선스 라이브러리이며 jsDelivr에서 불러옵니다.

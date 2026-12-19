@@ -1,11 +1,43 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SFF STUDIO · 자짤 제작실</title><meta name="description" content="나만의 SFF PC 사양을 나만의 자짤로. 사진과 제조사 로고를 바꾸고 PNG로 저장하세요."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ed1738' d='M0 0h32v32H0z'/%3E%3Cpath fill='white' d='m20 3-15 17h10l-3 10 16-19H17z'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><style>
-.studio-nav{display:flex;align-items:center;gap:22px}
-.watermark-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #494950;border-radius:8px;background:#1c1c20;color:white;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
-.watermark-link svg{color:#ff4561}
-.watermark-link:hover,.watermark-link:focus-visible{border-color:var(--red)}
-@media(max-width:1000px){.studio-nav .edition{display:none}}
-@media(max-width:480px){header{padding:0 14px}.watermark-link{padding:0 9px;font-size:12px;gap:5px}.brand{font-size:clamp(16px,5vw,23px);letter-spacing:0}}
-</style></head><body>
-<header><a class="brand" href="./"><span class="star">✦</span> SFF <b>STUDIO</b></a><span class="header-note">DCINSIDE / SFF GALLERY</span><nav class="studio-nav"><span class="edition">자짤 제작실 <b>01</b></span><a class="watermark-link" href="./watermark/" target="_blank" rel="noopener" aria-label="워터마크 제작실 (새 탭)">워터마크 제작실<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></a></nav></header>
-<main><section class="workspace"><div class="workspace-heading"><div><div class="eyebrow">MAKE IT SMALL. MAKE IT YOURS.</div><h1>작은 PC, <em>강렬한 한 장.</em></h1></div><span class="live">LIVE PREVIEW</span></div><div class="artboard"><canvas id="art" width="1600" height="900" aria-label="컴퓨터 사양 자짤 미리보기"></canvas></div><div class="preview-meta"><span>16:9 <i>/</i> 1600 × 900 PX</span><span>입력한 내용이 바로 반영됩니다</span></div><div class="export-bar"><div><strong>YOUR BUILD, READY TO SAVE.</strong><p>완성된 이미지를 저장하고 갤러리에 올려 보세요.</p></div><button id="download" class="primary">PNG 저장 <span>↗</span></button></div><p id="status" role="status" aria-live="polite"></p><footer>PERSONAL BUILD, PERSONAL STYLE.</footer></section>
-<aside><div class="panel-title"><span>EDIT YOUR <b>BUILD.</b></span><span>↙</span></div><div class="tabs" role="tablist" aria-label="편집 항목"><button role="tab" id="tab-spec" aria-controls="spec" aria-selected="true" data-tab="spec">01 사양</button><button role="tab" id="tab-look" aria-controls="look" aria-selected="false" data-tab="look">02 스타일</button></div><section id="spec" role="tabpanel" aria-labelledby="tab-spec"><div class="identity"><label for="nickname">닉네임</label><input id="nickname" maxlength="14" value="" placeholder="갤러리 닉네임"><label for="footer">꼬릿말</label><input id="footer" maxlength="65" value="DCINSIDE SFF GALLERY"></div><div class="section-label">컴퓨터 사양 <span>빈 항목은 이미지에서 숨겨집니다</span></div><div id="parts"></div></section><section id="look" role="tabpanel" aria-labelledby="tab-look" hidden><div class="setting"><h2>포인트 색상</h2><div class="swatches"><button data-color="#f20b32" style="--swatch:#f20b32" aria-label="레드"></button><button data-color="#8c42ff" style="--swatch:#8c42ff" aria-label="바이올렛"></button><button data-color="#00b9dc" style="--swatch:#00b9dc" aria-label="시안"></button><label class="custom-color">직접 선택<input type="color" id="accent" value="#f20b32" aria-label="포인트 색상 직접 선택"></label></div></div><div class="setting"><h2>중앙 PC 사진</h2><p>배경이 투명한 PNG가 가장 잘 어울려요.</p><label class="upload">＋ 사진 선택<input type="file" id="pcfile" accept="image/png,image/jpeg,image/webp"></label><button class="text-button" id="reset-pc">기본 사진으로 되돌리기</button><label for="zoom">사진 크기 <output id="zoom-value">100%</output></label><input id="zoom" type="range" min="60" max="135" value="100"><label for="offset">사진 세로 위치</label><input id="offset" type="range" min="-140" max="140" value="0"></div><div class="setting"><h2>배경과 출력</h2><label class="check"><input type="checkbox" id="texture" checked> 하프톤 도트 패턴</label><label class="check"><input type="checkbox" id="colored" checked> 제조사 로고 원래 색상</label><label for="scale">저장 해상도</label><select id="scale"><option value="1">기본 · 1600 × 900</option><option value="2">고화질 · 3200 × 1800</option></select></div><p class="local-note">사진과 로고는 이 브라우저에서만 처리됩니다.</p></section></aside></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SFF PC 자짤, 워터마크, 디자인 평가를 한곳에서.">
+  <title>SFF STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio-tools.css">
+</head>
+<body>
+  <header class="studio-header">
+    <a class="brand" href="./"><span class="star" aria-hidden="true">✦</span> SFF <b>STUDIO</b></a>
+    <span class="studio-community">DCINSIDE / SFF GALLERY</span>
+  </header>
+  <main class="studio-main portal">
+    <section class="portal-hero" aria-labelledby="portal-title">
+      <div class="portal-intro">
+        <h1 id="portal-title">SFF<br><em>STUDIO.</em></h1>
+        <p>내 SFF PC를 사진과 사양으로 기록하고, 갤러리에 공유해 보세요.</p>
+      </div>
+      <img class="portal-pc" src="pc.png" alt="" width="1372" height="1147" fetchpriority="high">
+    </section>
+    <nav class="tool-grid" aria-label="SFF Studio 도구">
+      <a class="tool-card" href="card.html">
+        <div class="tool-card-header"><span class="tool-symbol" aria-hidden="true">▤</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+        <h2>자짤 제작기</h2>
+        <p>PC 사진과 부품 사양을 한 장에 담아 PNG로 저장하세요.</p>
+      </a>
+      <a class="tool-card" href="watermark/">
+        <div class="tool-card-header"><span class="tool-symbol" aria-hidden="true">▧</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+        <h2>워터마크 제작기</h2>
+        <p>사진에 SFF 갤러리 워터마크를 입히세요.</p>
+      </a>
+      <a class="tool-card tool-card-rate" href="rate-my-sff/">
+        <div class="tool-card-header"><span class="tool-symbol" aria-hidden="true">✦</span><span class="tool-arrow" aria-hidden="true">↗</span></div>
+        <h2 lang="en">Rate My SFF</h2>
+        <p>내 PC 사진을 올리고 디자인 점수를 확인하세요.</p>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
