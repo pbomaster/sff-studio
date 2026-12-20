@@ -14,6 +14,7 @@ let photo;
 let selection = 0;
 let pending = false;
 let worker;
+let watchdog;
 
 function message(text, isError = false) {
   status.textContent = text;
@@ -30,6 +31,7 @@ async function supportedImage(file) {
 async function selectPhoto(file) {
   if (!file || pending) return;
   const request = ++selection;
+  button.textContent = '평가하기';
   if (photo) URL.revokeObjectURL(photo.url);
   photo = undefined;
   preview.hidden = true;
@@ -95,37 +97,66 @@ function makePixels(image) {
 }
 
 function finish(text, error = false) {
+  clearTimeout(watchdog);
   pending = false;
   input.disabled = false;
-  button.disabled = false;
+  button.disabled = !photo;
+  button.textContent = error ? '다시 시도' : '평가하기';
   progress.hidden = true;
   progress.removeAttribute('value');
   message(text, error);
 }
 
+function stop(text, error = true) {
+  worker?.terminate();
+  worker = undefined;
+  finish(text, error);
+}
+
+function armTimeout(ms) {
+  clearTimeout(watchdog);
+  watchdog = setTimeout(() => stop('응답이 지연되어 평가를 중단했습니다. 다시 시도해 주세요.'), ms);
+}
+
+window.addEventListener('pagehide', () => {
+  if (pending) stop('평가가 중단되었습니다. 다시 시도해 주세요.');
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  if (pending) stop('평가가 중단되었습니다. 다시 시도해 주세요.');
+  input.disabled = false;
+  button.disabled = !photo;
+});
+
 function createWorker() {
-  const nextWorker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  const nextWorker = new Worker(new URL('./worker.js?v=2', import.meta.url), { type: 'module' });
   nextWorker.addEventListener('message', ({ data }) => {
+    if (worker !== nextWorker || !pending) return;
     if (data.type === 'download') {
+      armTimeout(45000);
       progress.hidden = false;
-      if (Number.isFinite(data.percent)) progress.value = data.percent;
-      if (progress.dataset.stage !== 'download') message('평가 모델을 내려받는 중입니다.');
-      progress.dataset.stage = 'download';
+      progress.value = data.percent;
+      message(`평가 모델을 내려받는 중입니다. ${data.percent}%`);
+    } else if (data.type === 'loading') {
+      armTimeout(120000);
+      progress.hidden = true;
+      message('모델을 불러오는 중입니다.');
     } else if (data.type === 'running') {
+      armTimeout(120000);
       progress.hidden = true;
       message('사진을 분석하는 중입니다.');
     } else if (data.type === 'score') {
       score.value = data.value.toFixed(2);
       finish(`디자인 점수는 10점 만점에 ${score.value}점입니다.`);
     } else if (data.type === 'error') {
-      finish(data.message, true);
+      stop(data.message);
     }
   });
-  nextWorker.addEventListener('error', () => {
-    nextWorker.terminate();
-    worker = undefined;
-    finish('이 브라우저에서 모델을 실행하지 못했습니다. 최신 브라우저에서 다시 시도해 주세요.', true);
-  });
+  const failed = () => {
+    if (worker === nextWorker) stop('모델을 실행하지 못했습니다. 다시 시도해 주세요.');
+  };
+  nextWorker.addEventListener('error', failed);
+  nextWorker.addEventListener('messageerror', failed);
   return nextWorker;
 }
 
@@ -147,18 +178,19 @@ dropArea.addEventListener('drop', event => {
 });
 
 button.addEventListener('click', () => {
-  if (!photo || pending) return;
+  if (pending) return stop('평가를 취소했습니다.', false);
+  if (!photo) return;
   pending = true;
   input.disabled = true;
-  button.disabled = true;
+  button.textContent = '평가 취소';
+  armTimeout(45000);
   score.value = '—';
-  delete progress.dataset.stage;
   message('평가 모델을 준비하는 중입니다.');
   try {
     worker ??= createWorker();
     const pixels = makePixels(photo.image);
     worker.postMessage(pixels, [pixels.buffer]);
   } catch {
-    finish('평가를 시작하지 못했습니다. 페이지를 새로고침해 다시 시도해 주세요.', true);
+    stop('평가를 시작하지 못했습니다. 다시 시도해 주세요.');
   }
 });
